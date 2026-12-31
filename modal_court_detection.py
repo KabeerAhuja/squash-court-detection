@@ -28,7 +28,7 @@ app = modal.App(
 @app.function(
     cpu=2,
     memory=4096,
-    secrets=[modal.Secret.from_name("googlecloud-secret")],
+    secrets=[modal.Secret.from_name("googlecloud-secret"), modal.Secret.from_name("gemini-secret")],
     timeout=1800
 )
 def detect_court_points(gcs_bucket: str, gcs_video_path: str, video_filename: str):
@@ -46,7 +46,7 @@ def detect_court_points(gcs_bucket: str, gcs_video_path: str, video_filename: st
     bucket = storage_client.bucket(gcs_bucket)
     
     # Initialize Gemini AI
-    gemini_api_key = "AIzaSyAmP94IToHFhCdYO48aOhMWchCEMXaSVj8"
+    gemini_api_key = os.environ["GEMINI_API_KEY"]
     genai.configure(api_key=gemini_api_key)
     model = genai.GenerativeModel('gemini-2.0-flash-exp')
 
