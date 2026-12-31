@@ -384,8 +384,8 @@ def main():
     # Set up command line argument parsing
     parser = argparse.ArgumentParser(description='Detect squash court line intersection points from video')
     parser.add_argument('video_filename', help='Name of the video file (e.g., "conrad_tall_dude_G1.mp4")')
-    parser.add_argument('--api-key', default="AIzaSyAmP94IToHFhCdYO48aOhMWchCEMXaSVj8", 
-                       help='Gemini API key (default: uses hardcoded key)')
+    parser.add_argument('--api-key', default=os.environ.get("GEMINI_API_KEY"), 
+                       help='Gemini API key (default: GEMINI_API_KEY environment variable)')
     parser.add_argument('--project-id', default="boastiq", 
                        help='Google Cloud Storage project ID (default: boastiq)')
     
